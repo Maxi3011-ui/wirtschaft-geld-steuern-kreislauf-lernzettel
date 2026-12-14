@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="disabled-adaptations" content="watch">
+<meta name="theme-color" content="#0d0f12">
+<title>WR: Geld, Steuern, Kreislauf</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8a33d'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='34' font-weight='bold' fill='%230d0f12'%3EWR%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f12; --panel: #181b20; --line: #2a2f37;
+    --ink: #f2f2ee; --muted: #8d939c;
+    --gold: #e8a33d; --red: #ff6b5e; --blue: #6fb3ff; --green: #6ad19a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); overflow-x: clip; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px; line-height: 1.35;
+  }
+  .shell { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* Startseite */
+  .kopf { padding: 14px 0 4px; }
+  .kopf h1 { margin: 0; font-size: 1.35rem; line-height: 1.15; }
+  .kopf p { margin: 3px 0 0; color: var(--muted); font-size: 0.85rem; }
+  .gruppe { margin: 16px 0 7px; color: var(--gold); font-size: 0.8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kacheln a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 74px; padding: 8px 4px; border-radius: 12px; background: var(--panel);
+    color: var(--ink); text-decoration: none; text-align: center; font-weight: 700; font-size: 0.8rem; line-height: 1.15;
+  }
+  .kacheln a span { font-size: 1.35rem; }
+  .kacheln a small { color: var(--muted); font-size: 0.68rem; font-weight: 700; }
+
+  /* Themenansicht */
+  .leiste {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; padding: 8px 0;
+  }
+  .leiste button {
+    height: 40px; border: 0; border-radius: 11px; background: var(--panel); color: var(--gold);
+    font: inherit; font-size: 1.2rem; font-weight: 800; cursor: pointer;
+  }
+  .leiste b { font-size: 1rem; line-height: 1.15; }
+  section[hidden], #start[hidden] { display: none; }
+  h3 { margin: 16px 0 6px; font-size: 1.08rem; line-height: 1.15; color: var(--gold); }
+  h3:first-child { margin-top: 4px; }
+  .card { background: var(--panel); border-radius: 14px; padding: 4px 12px; margin-bottom: 10px; }
+  .row { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row > b:first-child { display: block; color: var(--gold); font-size: 0.95rem; }
+  .row .z { color: var(--muted); font-size: 0.85rem; }
+  ul { margin: 0; padding: 6px 0 6px 1.1em; }
+  li { margin: 3px 0; }
+  .t { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .t:last-child { border-bottom: 0; }
+  .baum { padding: 7px 0; line-height: 1.5; }
+  .baum div { padding-left: 1em; }
+  .baum b { color: var(--gold); }
+  .rechnung { padding: 6px 0; font-variant-numeric: tabular-nums; }
+  .rechnung div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .rechnung .sum { border-top: 1px solid var(--muted); margin-top: 3px; padding-top: 4px; font-weight: 800; color: var(--gold); }
+  .fl { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .fl:last-child { border-bottom: 0; }
+  .fl > span:first-child { color: var(--blue); font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+  .gut { color: var(--green); font-weight: 700; }
+  .schlecht { color: var(--red); font-weight: 700; }
+  sub, sup { font-size: 0.7em; }
+  .weiter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+  .weiter button {
+    min-height: 44px; border: 0; border-radius: 12px; background: var(--panel); color: var(--ink);
+    font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  }
+  .weiter button:disabled { opacity: .3; }
+
+  /* Apple Watch */
+  @media (max-width: 230px) {
+    body { font-size: 15px; }
+    .shell { padding: 0 3px 24px; }
+    .kopf { padding: 6px 2px 0; }
+    .kopf h1 { font-size: 1rem; }
+    .kopf p { font-size: 0.68rem; }
+    .gruppe { margin: 10px 2px 4px; font-size: 0.66rem; }
+    .kacheln { grid-template-columns: repeat(2, 1fr); gap: 3px; }
+    .kacheln a { min-height: 58px; padding: 5px 2px; border-radius: 9px; font-size: 0.66rem; }
+    .kacheln a span { font-size: 1.05rem; }
+    .kacheln a small { font-size: 0.58rem; }
+    .leiste { grid-template-columns: 32px 1fr; gap: 5px; padding: 4px 0 5px; }
+    .leiste button { height: 30px; border-radius: 8px; font-size: 0.95rem; }
+    .leiste b { font-size: 0.75rem; }
+    h3 { margin: 11px 2px 4px; font-size: 0.88rem; }
+    .card { padding: 2px 7px; border-radius: 10px; margin-bottom: 6px; }
+    .row, .t { padding: 5px 0; }
+    .row > b:first-child { font-size: 0.85rem; }
+    .row .z { font-size: 0.72rem; }
+    ul { padding: 4px 0 4px 0.95em; }
+    li { margin: 2px 0; }
+    .fl { grid-template-columns: 1fr; gap: 0; padding: 5px 0; }
+    .fl > span:first-child { font-size: 0.8rem; }
+    .rechnung div { font-size: 0.85rem; }
+    .weiter { gap: 3px; }
+    .weiter button { min-height: 34px; font-size: 0.68rem; border-radius: 9px; }
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+
+<!-- ================= STARTSEITE ================= -->
+<div id="start">
+  <div class="kopf">
+    <h1>Wirtschaft &amp; Recht</h1>
+    <p>Kapitalmarkt · Steuern · Wirtschaftskreislauf</p>
+  </div>
+
+  <div class="gruppe">IV. Kapitalmarkt &amp; Geldanlage</div>
+  <nav class="kacheln">
+    <a href="#kapitalmarkt"><span>🏦</span>Kapitalmarkt<small>1.1</small></a>
+    <a href="#kreditinstitute"><span>🏛️</span>Kredit&shy;institute<small>1.2</small></a>
+    <a href="#kriterien"><span>🔺</span>Kriterien Geldanlage<small>3</small></a>
+    <a href="#anlageformen"><span>📊</span>Anlage&shy;formen<small>3</small></a>
+  </nav>
+
+  <div class="gruppe">4. Steuern</div>
+  <nav class="kacheln">
+    <a href="#steuern"><span>⚖️</span>Steuern gerecht?<small>4.1</small></a>
+    <a href="#einkommensteuer"><span>💶</span>Einkommen&shy;steuer<small>4.2</small></a>
+    <a href="#haushalt"><span>📒</span>Haushalt &amp; Schulden<small>4.3</small></a>
+  </nav>
+
+  <div class="gruppe">5. Wirtschaftskreislauf</div>
+  <nav class="kacheln">
+    <a href="#einfach"><span>🔄</span>Einfacher Kreislauf<small>5 · 5.1</small></a>
+    <a href="#erweitert"><span>🐷</span>Sparen &amp; Investieren<small>5.2</small></a>
+    <a href="#staat"><span>🏛</span>Sektor Staat<small>5.3</small></a>
+    <a href="#bip"><span>📈</span>BIP<small>5.4</small></a>
+  </nav>
+</div>
+
+<!-- ================= THEMEN ================= -->
+<div id="thema" hidden>
+  <div class="leiste"><button id="zurueck" aria-label="Übersicht">‹</button><b id="titel"></b></div>
+
+<!-- 1.1 KAPITALMARKT -->
+<section id="kapitalmarkt" data-titel="1.1 Kapitalmarkt" hidden>
+  <h3>Aufbau Finanzmarkt</h3>
+  <div class="card"><div class="baum">
+    <b>Finanzmarkt</b>
+    <div>Kreditmarkt</div>
+    <div>Geldmarkt</div>
+    <div><b>Kapitalmarkt</b>
+      <div>nicht organisierter Kapitalmarkt</div>
+      <div><b>organisierter Kapitalmarkt</b>
+        <div>Rentenmarkt</div>
+        <div><b>Aktienmarkt</b>
+          <div>Primärmarkt</div>
+          <div>Sekundärmarkt</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <h3>Definitionen</h3>
+  <div class="card">
+    <div class="row"><b>Kapitalmarkt</b>Teilmarkt des Finanzmarktes, auf dem der mittel- und langfristige Kapitalbedarf auf das Kapitalangebot trifft. Angebot und Nachfrage bestimmen den Preis. Gehandelt wird mit Aktien und Wertpapieren.</div>
+    <div class="row"><b>Geldmarkt</b>lediglich kurzfristige Transaktionen</div>
+  </div>
+
+  <h3>Arten des Kapitalmarktes</h3>
+  <div class="card">
+    <div class="row"><b>organisierter Kapitalmarkt</b>umfasst die Börse und somit alle längerfristigen Transaktionen unter Einschaltung von Kreditinstituten und Kapitalsammelstellen. Unterliegt der staatlichen Aufsicht.</div>
+    <div class="row"><b>nicht organisierter Kapitalmarkt</b>vor allem Kreditbeziehungen zwischen Unternehmen (z. B. langfristiger Lieferantenkredit), privaten Haushalten sowie Unternehmen und Haushalten</div>
+  </div>
+</section>
+
+<!-- 1.2 KREDITINSTITUTE -->
+<section id="kreditinstitute" data-titel="1.2 Kreditinstitute" hidden>
+  <h3>Definition</h3>
+  <div class="card"><div class="t">Kreditinstitute (Geldinstitute) sind Unternehmen, die Bankgeschäfte gewerbsmäßig betreiben und Geschäftsbetriebe erfordern.</div>
+    <div class="t">Kreditinstitut = betreibt mindestens ein Bankgeschäft im Sinne des Kreditwesengesetzes (KWG). Bankgeschäfte: § 1 KWG.</div>
+    <div class="t"><b>KWG:</b> Marktregulierung und Marktordnung des Kreditwesens; bindend für Kreditinstitute und Finanzdienstleistungsinstitute.</div>
+  </div>
+
+  <h3>Akteure</h3>
+  <div class="card">
+    <div class="row"><b>Geldmarkt</b>Kreditbankinstitute · Großunternehmen · Zentralbank</div>
+    <div class="row"><b>Kapitalmarkt</b>Kreditbankinstitute · Versicherungen · Privathaushalte · Staat · (Zentralbank) · (Großunternehmen)</div>
+  </div>
+
+  <h3>Unterteilung in Deutschland</h3>
+  <div class="card">
+    <div class="row"><b>öffentlich-rechtliche Kreditinstitute</b>Sparkassen und Landesbanken</div>
+    <div class="row"><b>genossenschaftliche Kreditinstitute</b></div>
+    <div class="row"><b>private Kreditinstitute</b></div>
+  </div>
+
+  <h3>Ziele</h3>
+  <div class="card">
+    <div class="row"><b>privates Kreditinstitut</b>möglichst große Gewinne (Prinzip der Gewinnmaximierung): leiht Geld günstig und verleiht es zu höheren Konditionen. Die Zinsspanne ist die Hauptgewinnquelle.</div>
+    <div class="row"><b>öffentlich-rechtlich + genossenschaftlich</b>nicht Gewinnmaximierung, sondern primär an den Interessen der Kunden ausgerichtet → in der Regel niedrigere Zinsspanne</div>
+    <div class="row"><b>Zinsspanne</b>Differenz zwischen Zinsertrag und Zinsaufwand</div>
+  </div>
+
+  <h3>Geschäftsfelder</h3>
+  <div class="card">
+    <div class="row"><b>Kreditgeschäft (Aktivgeschäft)</b>klassisches und großes Geschäftsfeld. Aktivgeschäft, da Kredite aus Sicht des Kreditinstituts Forderungen darstellen.</div>
+    <div class="row"><b>Einlagengeschäft (Passivgeschäft)</b>Annahme von fremden Geldern, z. B. auf Giro- oder Tagesgeldkonten</div>
+    <div class="row"><b>Investmentbanking</b>zunehmend größere Bedeutung. Kümmert sich um das Geld anderer Leute oder Unternehmen; informiert und berät über Finanzprodukte, Anlagemöglichkeiten, Finanzierungsstrategien; hilft Unternehmen, Übernahmen und Fusionen finanziell vorzubereiten.</div>
+  </div>
+
+  <h3>Rolle im Wirtschaftskreislauf</h3>
+  <div class="card"><ul>
+    <li>Händler von Forderungen und Verbindlichkeiten (Nehmen und Geben von Krediten)</li>
+    <li>lenken die gesamten Geld- und Kapitalströme</li>
+    <li>Vermittler zwischen den Wirtschaftssubjekten</li>
+    <li>ermöglichen privaten Haushalten Sparguthaben und Zinserträge (z. B. Altersvorsorge)</li>
+    <li>stellen durch Kredite Haushalten und Unternehmen Mittel bereit für Investitionen, Existenzgründungen und vorgezogenen Konsum</li>
+    <li>erst das funktionierende Kreditwesen ermöglicht die Investitionen, die für das Wirtschaftswachstum elementar sind</li>
+  </ul></div>
+
+  <h3>Zahlen &amp; Geschichte</h3>
+  <div class="card"><ul>
+    <li>Ende 2020: 1.679 Banken und Sparkassen in Deutschland – 53 % genossenschaftlich, 21 % öffentlich-rechtlich, 19 % privat, 7 % sonstige</li>
+    <li>Filialnetz schrumpft: 44.100 Zweigstellen (2005) → 24.100 (2020)</li>
+    <li>Ursprung: Mesopotamien, ca. 3.000 v. Chr.; Getreide als Tausch- und Zahlungsmittel; Tempel als erste Kreditinstitute; Währung „Schekel“ (ca. 170 Getreidekörner); Höchstzins für Gerstenkredit 33 ⅓ %</li>
+    <li>Bankzentren der Antike: Athen, später Alexandria</li>
+    <li>13. Jh.: indisch-arabisches Dezimalsystem kommt nach Europa (Zinsrechnen, Buchhaltung)</li>
+    <li>Jakob Fugger „der Reiche“, um 1500 in Augsburg, bedeutendster Bankier Europas</li>
+  </ul></div>
+</section>
+
+<!-- 3 KRITERIEN -->
+<section id="kriterien" data-titel="3 Kriterien der Geldanlage" hidden>
+  <h3>Magisches Dreieck</h3>
+  <div class="card">
+    <div class="row"><b>Sicherheit</b>Wie sicher ist das angelegte Geld vor Verlusten?</div>
+    <div class="row"><b>Rentabilität</b>Wie hoch ist der erzielte Gewinn bzw. die Rendite?</div>
+    <div class="row"><b>Liquidität</b>Wie schnell kann man über das angelegte Geld wieder verfügen?</div>
+  </div>
+  <div class="card"><div class="t">Eine Geldanlage, die gleichzeitig sehr sicher, jederzeit verfügbar und besonders rentabel ist, gibt es in der Regel nicht.</div></div>
+
+  <h3>Spannungsverhältnis</h3>
+  <div class="card"><ul>
+    <li>Je höher die Rendite einer Geldanlage, desto geringer meist ihre Sicherheit.</li>
+    <li>Die Verfügbarkeit einer Anlageform kann zu Lasten ihrer Sicherheit gehen.</li>
+    <li>Geldanlagen mit höherer Rendite haben meist eine längere Laufzeit bzw. einen längeren empfohlenen Anlagezeitraum.</li>
+    <li>Stetiges Spannungsverhältnis → kein gleichzeitiges Maximum aller drei Ziele. Je mehr die Tendenz zu einem Kriterium geht, desto größer der Abstand zu den anderen.</li>
+    <li>Größte Spannung meist zwischen Sicherheit und Rentabilität.</li>
+    <li>Passendes Anlageprodukt: Relevanz der drei Kriterien abwägen + eigene Lebensumstände berücksichtigen.</li>
+  </ul></div>
+
+  <h3>Nachhaltigkeit</h3>
+  <div class="card"><div class="t">Bei der Auswahl einer Geldanlage kann zusätzlich darauf geachtet werden, ökologische und soziale Kriterien zu berücksichtigen: klimafreundlich, umweltschonend, keine Anteile (z. B. Aktien) von Unternehmen, die Rüstungsgüter herstellen.</div></div>
+
+  <h3>3.1 Rentabilität</h3>
+  <div class="card"><ul>
+    <li>Ziel der Rendite: Gelder so gewinnbringend wie möglich anlegen</li>
+    <li>Gewinne mit dem eingesetzten Kapital vergleichen; Kosten schmälern den Gewinn</li>
+    <li>Plus nach Gegenüberstellung aller Gewinne und Verluste → Einsatz hat sich gelohnt</li>
+    <li>unrentabel: kein Gewinn oder sehr geringer Gewinn</li>
+    <li>Beispiel: 1.000 € auf Sparbuch, 1 % Zinsen = 10 € pro Jahr; Lebenshaltungskosten steigen um 2 % → unrentabel</li>
+  </ul></div>
+
+  <h3>3.2 Liquidität</h3>
+  <div class="card"><ul>
+    <li>lat. „liquide“ = flüssig</li>
+    <li>Liquidität = Zustand, in dem man das Geld, das man braucht, zur Verfügung hat</li>
+    <li>Gegenteil: Illiquidität = Zahlungsunfähigkeit</li>
+    <li>Verfügbarkeit = Zeit, in der Sparer auf die Anlage zugreifen und sie in Bargeld umwandeln können. Je kürzer, desto liquider.</li>
+  </ul></div>
+
+  <h3>3.3 Sicherheit</h3>
+  <div class="card"><ul>
+    <li>Alle Geldanlagen bergen Verlustrisiken; Banken und Staaten können in die Insolvenz geraten.</li>
+    <li>Höchstmögliche Sicherheit: Vermögen bleibt auch in Krisensituationen erhalten; planbare Anlageprodukte.</li>
+    <li>Hohe Sicherheit → erhebliche Zugeständnisse bei Verfügbarkeit und Rendite. Je höher die Sicherheit, desto geringer in der Regel die Rendite.</li>
+    <li>Aktien: hohe Renditen möglich, aber Kursschwankungen, die von keinem Sicherungssystem aufgefangen werden.</li>
+    <li>Tages- und Festgeld: geringere Renditen, aber sehr sicher.</li>
+    <li>Sparbücher und Sparbriefe: durch Einlagensicherung geschützt → sichere Anlagen.</li>
+  </ul></div>
+</section>
+
+<!-- ANLAGEFORMEN -->
+<section id="anlageformen" data-titel="Anlageformen" hidden>
+  <h3>Bewertung</h3>
+  <div class="card">
+    <div class="row"><b>Sparbuch</b>S: sehr sicher (wenn Einlagensicherung funktioniert)<br>R: gering<br>L: ab 2.000 € Kündigungsfrist von 3 Monaten</div>
+    <div class="row"><b>Festgeld</b>S: sehr sicher<br>R: gering, höher als beim Sparbuch<br>L: feste Laufzeit</div>
+    <div class="row"><b>Tagesgeld</b>S: sehr sicher<br>R: gering, mehr Zinsen<br>L: sehr liquide, tägliches Abheben möglich</div>
+    <div class="row"><b>Aktien</b>S: nicht so sicher, Wertschwankungen<br>R: hohe Gewinne möglich<br>L: jederzeit verkäuflich</div>
+    <div class="row"><b>Immobilien</b>S: sehr wertbeständig / sicher<br>R: sehr rentabel, hohe Einnahmen<br>L: niedrig</div>
+    <div class="row"><b>Festverzinsliche Wertpapiere (z. B. Anleihen)</b>S: sicher<br>R: gering<br>L: durchschnittlich</div>
+    <div class="row"><b>Investmentfonds</b>S: Aktienfonds gering<br>R: hoch<br>L: hoch</div>
+  </div>
+
+  <h3>Sparbuch · Tagesgeld · Festgeld</h3>
+  <div class="card">
+    <div class="row"><b>Sparbuch</b>Geldanlage auf einem Sparkonto, mit Sparurkunde dokumentiert. In der Regel kostenfrei. Pro Monat bis zu 2.000 € abheben; darüber Kündigungsfrist von 3 Monaten.</div>
+    <div class="row"><b>Tagesgeld</b>flexibel, ohne Laufzeitbindung; jederzeit abheben wie beim Girokonto. Höhere Zinsen als beim Sparbuch. (Girokonto: keine oder sehr niedrige Zinsen)</div>
+    <div class="row"><b>Festgeld</b>Zinsen für eine bestimmte Laufzeit; höhere Zinsen als Sparbuch und Tagesgeld; während der Laufzeit nicht abhebbar.</div>
+    <div class="row"><b>Einlagensicherung</b>EU schützt alle drei bis 100.000 € pro Kunde und Bank.</div>
+  </div>
+
+  <h3>Aktie</h3>
+  <div class="card"><ul>
+    <li>Wertpapier, das den Anteil eines Aktionärs an einem Unternehmen verbrieft (verbrieft = schriftlich zugesichert)</li>
+    <li>ausgegeben nur von Aktiengesellschaften (Kapital in Aktien zerlegt)</li>
+    <li>Kauf = Anteil am Grundkapital → Miteigentümer; Rechte: Mitsprache, finanzielle Beteiligung am Firmenerfolg</li>
+    <li>Vermögensrechte: Anspruch auf Anteil am Gewinn → Dividende; Anspruch auf Restwert bei Auflösung</li>
+    <li>an der Börse gehandelt → relativ liquide</li>
+    <li>Aktienkurs = Preis beim Kauf/Verkauf; durch Angebot und Nachfrage bestimmt → schwankt</li>
+  </ul></div>
+  <div class="card">
+    <div class="row"><b>Tipps</b>mit kleinen Summen starten · Geld verwenden, das nicht benötigt wird · große Streuung zur Risikominderung</div>
+  </div>
+
+  <h3>Immobilie</h3>
+  <div class="card"><ul>
+    <li>Sachwert: Grund und Boden sowie Gebäude; sehr wertbeständig</li>
+    <li>Grund und Boden: nicht vermehrbar → sehr wertvoll</li>
+    <li>Arten: Wohn-, Gewerbe-, landwirtschaftliche, sonstige Immobilien (z. B. Ferienwohnungen)</li>
+    <li>monatliche Mieteinnahmen; Wert steigt in der Regel; abhängig von Lage, Qualität, Wirtschaftslage</li>
+    <li>Risiko: Wertminderung, Totalverlust (z. B. Brand); Preis durch Angebot und Nachfrage</li>
+  </ul></div>
+
+  <h3>Anleihe</h3>
+  <div class="card"><ul>
+    <li>Schuldschein von Unternehmen oder Staat, um Geld von Anlegern zu leihen; man gibt einen Kredit</li>
+    <li>in der Regel festverzinslich, feste Laufzeit; Zinsen meist jährlich; Zinshöhe bei Ausgabe festgelegt</li>
+    <li>Rendite hängt von Zinsrate und Laufzeit ab</li>
+    <li><b>Staatsanleihen:</b> sehr sicher (geringeres Ausfallrisiko)</li>
+    <li><b>Unternehmensanleihen:</b> riskanter (Insolvenzrisiko)</li>
+    <li><b>Pfandbriefe:</b> von Banken, mit Krediten besichert → besonders sicher</li>
+    <li>an der Börse handelbar; Verkauf vor Laufzeitende zum aktuellen Kurs</li>
+    <li>Totalverlustrisiko geringer als bei Aktien; Sicherheit hängt von der Bonität des Emittenten ab</li>
+    <li>Bonität = Maß für die Zahlungsfähigkeit · Emittent = Herausgeber von Wertpapieren · Insolvenz = Zahlungsunfähigkeit</li>
+  </ul></div>
+
+  <h3>Investmentfonds</h3>
+  <div class="card"><ul>
+    <li>Finanzprodukt einer Investmentgesellschaft; sammelt Geld von Anlegern und investiert in verschiedene Wertpapiere</li>
+    <li>Aktienfonds (Aktien) · Anleihenfonds (Anleihen) · Mischfonds (Aktien, Anleihen, Rohstoffe, Immobilien)</li>
+    <li>Aktienfonds: höhere Rendite als Anleihefonds, aber höheres Risiko</li>
+    <li><b>aktiv gemanagt:</b> Fondsmanager wählt Wertpapiere, will den „Markt schlagen“</li>
+    <li><b>passiv gemanagt</b> (von Computern): bildet einen Index ab; kostengünstiger; z. B. ETFs (Exchange Traded Funds)</li>
+    <li>breite Streuung → Risiko eines Totalverlustes minimiert</li>
+  </ul></div>
+</section>
+
+<!-- 4.1 STEUERN -->
+<section id="steuern" data-titel="4.1 Können Steuern gerecht sein?" hidden>
+  <h3>Definition</h3>
+  <div class="card">
+    <div class="t"><b>§ 3 Abs. 1 AO:</b> Steuern sind Geldleistungen, die nicht eine Gegenleistung für eine besondere Leistung darstellen und von einem öffentlich-rechtlichen Gemeinwesen zur Erzielung von Einnahmen allen auferlegt werden.</div>
+    <div class="t">⇒ Zwangsabgabe, die Bund, Länder und Gemeinden auferlegen können, um die ihnen zugewiesenen Aufgaben erledigen zu können</div>
+    <div class="t">⇒ Keine Zweckgebundenheit: Kfz-Steuer nicht nur für Straßenbau, fließt in den Gesamthaushalt ein</div>
+  </div>
+
+  <h3>Ziele</h3>
+  <div class="card">
+    <div class="row"><b>Finanzierung staatlicher Aufgaben</b>⇒ Straßenbau, Schulen</div>
+    <div class="row"><b>Einkommens- und Vermögensumverteilung</b>⇒ Grundsicherung</div>
+    <div class="row"><b>Beeinflussung der Gesellschaft</b>⇒ Tabaksteuer</div>
+  </div>
+
+  <h3>Abgaben</h3>
+  <div class="card">
+    <div class="row"><b>Steuern</b>verpflichtend ohne Anspruch auf Gegenleistung</div>
+    <div class="row"><b>Gebühren</b>nur bei tatsächlicher Inanspruchnahme oder direkter Gegenleistung</div>
+    <div class="row"><b>Beiträge</b>Gegenleistung steht grundsätzlich zur Verfügung und kann beansprucht werden</div>
+  </div>
+  <div class="card">
+    <div class="row"><b>Abholung Restmüll</b>Gebühr</div>
+    <div class="row"><b>öffentlich-rechtliche Fernsehsender (jeder Haushalt)</b>Beitrag</div>
+    <div class="row"><b>Nutzung einer Autobahn</b>Gebühr</div>
+    <div class="row"><b>Abgabe auf Kraftstoffe</b>Steuer</div>
+  </div>
+
+  <h3>Arten</h3>
+  <div class="card">
+    <div class="row"><b>Steuerträger</b>derjenige, der durch die Steuern wirtschaftlich belastet wird</div>
+    <div class="row"><b>Steuerschuldner</b>derjenige, der z. B. dem Finanzamt gesetzlich die Steuer schuldet</div>
+    <div class="row"><b>direkt</b>beim Steuerpflichtigen (Steuerschuldner) direkt erhoben<br>Steuerschuldner = Steuerträger<br>Bsp.: Einkommensteuer</div>
+    <div class="row"><b>indirekt</b>Steuerschuldner wälzt Kosten um<br>Steuerschuldner ≠ Steuerträger<br>Bsp.: Mehrwertsteuer</div>
+    <div class="row"><b>Einkommensteuer</b>direkte Steuer: von den Haushalten getragen und von ihnen direkt an den Staat abgeführt</div>
+    <div class="row"><b>Umsatzsteuer</b>wichtigste indirekte Steuer: von den Haushalten getragen, aber durch die Unternehmen an den Staat abgeführt</div>
+  </div>
+
+  <h3>Besteuerungsprinzipien</h3>
+  <div class="card">
+    <div class="row"><b>Äquivalenzprinzip</b>Wer mehr Nutzen aus staatlichen Leistungen zieht, zahlt mehr. (Mehrwertsteuer)
+      <ul>
+        <li>Bürger zahlen Steuern entsprechend den aus den beanspruchten staatlichen Leistungen empfangenen Vorteilen</li>
+        <li>versucht, öffentliche Güter mit privaten Gütern gleichzustellen</li>
+        <li>Bsp.: Wer öfter ins Kino geht, zahlt insgesamt mehr für Kinokarten. Wer einen großen Vorteil aus einem öffentlichen Gut empfängt, zahlt mehr.</li>
+        <li>in der Praxis schwer umsetzbar</li>
+      </ul>
+    </div>
+    <div class="row"><b>Leistungsfähigkeitsprinzip</b>Wer mehr leisten kann, trägt mehr zum Steueraufkommen bei. (Einkommensteuer)
+      <ul>
+        <li>jeder Bürger wird entsprechend seiner steuerlichen Leistungsfähigkeit an der Aufbringung des Steueraufkommens beteiligt</li>
+        <li>Rechtfertigung: alle Bürger sollen ein „gleiches Opfer“ tragen</li>
+        <li>Opfer hängt ab von Höhe der Steuerzahlung, Einkommen und anderen Umständen</li>
+        <li>1.000 € Steuer einer armen Person kann ein größeres Opfer sein als 10.000 € einer reichen Person</li>
+        <li>je höher das Einkommen, desto höher die Steuerbelastung; auch persönliche Situation wird berücksichtigt</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Gerechtigkeit (aus Leistungsfähigkeitsprinzip)</h3>
+  <div class="card">
+    <div class="row"><b>vertikale Gerechtigkeit</b>Steuerzahler mit größerer steuerlicher Leistungsfähigkeit sollen größere Steuerbeträge zahlen</div>
+    <div class="row"><b>horizontale Gerechtigkeit</b>Steuerzahler mit gleicher steuerlicher Leistungsfähigkeit zahlen den gleichen Steuersatz</div>
+  </div>
+  <div class="card">
+    <div class="row"><b>Mineralölsteuer → Straßenbau</b>Äquivalenzprinzip</div>
+  </div>
+
+  <h3>Steuerspirale 2025</h3>
+  <div class="card">
+    <div class="row"><b>Gesamt</b>989.827 Mio. € (Bund, Länder, Gemeinden)</div>
+    <div class="rechnung">
+      <div><span>Umsatz-/Mehrwertsteuer</span><span>310.206</span></div>
+      <div><span>Lohnsteuer</span><span>262.688</span></div>
+      <div><span>veranlagte Einkommensteuer</span><span>78.362</span></div>
+      <div><span>Gewerbesteuer</span><span>76.444</span></div>
+      <div><span>Körperschaftsteuer</span><span>39.164</span></div>
+      <div><span>Energiesteuer</span><span>37.563</span></div>
+      <div><span>nicht veranl. Steuern vom Ertrag</span><span>31.118</span></div>
+      <div><span>Abgeltungsteuer</span><span>24.801</span></div>
+      <div><span>Versicherungsteuer</span><span>19.611</span></div>
+      <div><span>Tabaksteuer</span><span>17.632</span></div>
+      <div><span>Grundsteuern</span><span>16.091</span></div>
+      <div><span>Grunderwerbsteuer</span><span>15.412</span></div>
+      <div><span>Erbschaftsteuer</span><span>15.097</span></div>
+      <div><span>Solidaritätszuschlag</span><span>12.878</span></div>
+      <div><span>Kfz-Steuer</span><span>9.598</span></div>
+    </div>
+    <div class="row"><span class="z">in Mio. €</span></div>
+  </div>
+</section>
+
+<!-- 4.2 EINKOMMENSTEUER -->
+<section id="einkommensteuer" data-titel="4.2 Einkommensteuer" hidden>
+  <h3>Definition</h3>
+  <div class="card"><div class="t">Die Einkommensteuer wird erhoben auf das Einkommen natürlicher Personen. Das Einkommen kann Einkünfte aus Land- und Forstwirtschaft, Gewerbebetrieb, selbstständiger Arbeit, nicht selbstständiger Arbeit, Kapitalvermögen, Vermietung und Verpachtung sowie sonstige Einkünfte umfassen.</div>
+    <div class="t"><b>Lohnsteuer:</b> Vorauszahlung auf die Einkommensteuer; der Arbeitgeber behält sie bei der Gehaltszahlung ein und überweist sie an das Finanzamt.</div>
+  </div>
+
+  <h3>Begriffe</h3>
+  <div class="card">
+    <div class="row"><b>Freibetrag</b>keine Steuern bis 12.348 €</div>
+    <div class="row"><b>Grenzsteuersatz</b>Steuersatz, der jeweils für den nächsten zu versteuernden Euro erhoben wird</div>
+    <div class="row"><b>Durchschnittssteuersatz</b>gibt an, welcher Steuersatz auf das gesamte Einkommen bezahlt werden muss</div>
+  </div>
+
+  <h3>Tarif 2026</h3>
+  <div class="card">
+    <div class="row"><b>Bemessungsgrundlage</b>zu versteuerndes Einkommen – Grundlage für die Berechnung der Einkommensteuer</div>
+    <div class="row"><b>Nullzone</b>0 – 12.348 €<br>keine Einkommensteuer (0 %), Grundfreibetrag</div>
+    <div class="row"><b>Progressionszone I</b>12.349 – 17.799 €<br>Steuersatz steigt von 14 % auf 24 %</div>
+    <div class="row"><b>Progressionszone II</b>17.800 – 69.878 €<br>Steuersatz steigt von 24 % auf 42 %</div>
+    <div class="row"><b>Proportionalzone I</b>69.879 – 277.825 €<br>42 % Steuersatz</div>
+    <div class="row"><b>Proportionalzone II</b>ab 277.826 €<br>45 % Steuersatz („Reichensteuer“)</div>
+  </div>
+
+  <h3>Steuerklassen</h3>
+  <div class="card">
+    <div class="row"><b>I</b>ledig, verwitwet oder getrennt bzw. geschieden. Normaler Einkommensteuertarif.</div>
+    <div class="row"><b>II</b>alleinerziehend, getrennt lebend. Entlastung durch erhöhten Steuerfreibetrag.</div>
+    <div class="row"><b>III</b>verheiratet, wenn der andere Partner in Steuerklasse V ist. Höchste Freibeträge → Steuerlast sehr gering.</div>
+    <div class="row"><b>IV</b>verheiratet. Freibeträge und Abzüge nahezu identisch mit Steuerklasse I.</div>
+    <div class="row"><b>V</b>verheiratet, wenn der Partner in Steuerklasse III ist. Keine Freibeträge → Abzüge sehr hoch.</div>
+    <div class="row"><b>VI</b>Nebenjob neben Hauptjob mit mehr als 520 €. Keine Freibeträge → Steuerlast sehr hoch.</div>
+  </div>
+
+  <h3>Aufgaben</h3>
+  <div class="card">
+    <div class="row"><b>Herr Meier: Bank · Wohnung vermietet · Dividenden</b>nicht selbstständige Arbeit · Vermietung und Verpachtung · Kapitalvermögen</div>
+    <div class="row"><b>30.000 € zu versteuern, 3.269 € Steuer</b>Durchschnittssteuersatz: 3.269 / 30.000 = 10,9 %</div>
+    <div class="row"><b>A: verheiratet, 2 Kinder, Alleinverdienerin</b>A: III · Mann: V</div>
+    <div class="row"><b>C: arbeitet nur samstags, Hauptjob woanders</b>Samstagsjob: VI · Hauptjob: I</div>
+    <div class="row"><b>F: alleinerziehende Mutter</b>II</div>
+  </div>
+
+  <h3>Wer zahlt wie viel? (2026)</h3>
+  <div class="card">
+    <div class="rechnung">
+      <div><span>oberste 10 %: ab 111.491 €</span><span>56,9 %</span></div>
+      <div><span>78.358 – 111.490 €</span><span>15,4 %</span></div>
+      <div><span>60.846 – 78.357 €</span><span>9,7 %</span></div>
+      <div><span>49.249 – 60.845 €</span><span>6,8 %</span></div>
+      <div><span>40.568 – 49.248 €</span><span>4,7 %</span></div>
+      <div><span>32.996 – 40.567 €</span><span>3,1 %</span></div>
+      <div><span>25.542 – 32.995 €</span><span>2,0 %</span></div>
+      <div><span>18.453 – 25.541 €</span><span>1,0 %</span></div>
+      <div><span>unterste 20 %: unter 18.453 €</span><span>0,4 %</span></div>
+    </div>
+    <div class="row"><span class="z">je 10 % der Steuerpflichtigen · jährliche Einkünfte · Anteil am Lohn-/Einkommensteueraufkommen</span></div>
+  </div>
+
+  <h3>Kalte Progression</h3>
+  <div class="card"><div class="t">Die kalte Progression ist eine heimliche Steuererhöhung, die entsteht, wenn eine Gehaltserhöhung nur die Inflation ausgleicht, du aber trotzdem höhere Steuern zahlen musst. Am Ende hast du trotz höherem Bruttolohn weniger Kaufkraft als vorher.</div></div>
+</section>
+
+<!-- 4.3 HAUSHALT -->
+<section id="haushalt" data-titel="4.3 Haushalt und Schulden" hidden>
+  <h3>Begriffe</h3>
+  <div class="card">
+    <div class="row"><b>Haushaltsplan</b>Jahresplan aller Einnahmen &amp; Ausgaben. Der Bundestag beschließt ihn im Haushaltsgesetz.</div>
+    <div class="row"><b>Soll und Ist</b>Soll = geplanter Wert, Ist = tatsächlicher Wert am Jahresende</div>
+    <div class="row"><b>Kernhaushalt</b>der „normale“ Haushalt mit den Ministerien. Hier stehen die 524,5 Mrd. € Ausgaben.</div>
+    <div class="row"><b>Sondervermögen</b>eigene Töpfe neben dem Kernhaushalt, z. B. für die Bundeswehr oder die Infrastruktur</div>
+  </div>
+
+  <h3>Ausgaben 2026: vier Zahlen</h3>
+  <div class="card">
+    <div class="row"><b>197,3 Mrd. € Arbeit und Soziales</b>37,6 % aller Ausgaben; der größte Einzelplan, vor allem Zuschüsse zur Rente</div>
+    <div class="row"><b>82,7 Mrd. € Verteidigung</b>15,8 % der Ausgaben; dazu 25,5 Mrd. € aus dem Bundeswehr-Sondervermögen</div>
+    <div class="row"><b>30,2 Mrd. € Zinsausgaben</b>5,8 % der Ausgaben; rund 83 Mio. € pro Tag, nur für Zinsen auf Schulden</div>
+    <div class="row"><b>128,7 Mrd. € Investitionen insgesamt</b>58,4 aus dem Kernhaushalt, 48,1 aus dem Infrastruktur-Sondervermögen, 22,3 aus dem Klimafonds</div>
+  </div>
+
+  <h3>Kredite</h3>
+  <div class="card">
+    <div class="row"><b>Kredite nur begrenzt</b>Der Bund darf aktuell nur Schulden von höchstens 0,35 % des BIP aufnehmen (Grundgesetz).</div>
+    <div class="row"><b>Krisen &amp; Konjunktur</b>Bei Konjunkturschwäche, Naturkatastrophen &amp; Notlagen sind zusätzliche Kredite möglich.</div>
+  </div>
+
+  <h3>Haushalte von Bund und Ländern</h3>
+  <div class="card"><ul>
+    <li>Bund, Länder und Gemeinden verabschieden jedes Jahr einen Haushalt: Einnahmen und Ausgaben werden gegenübergestellt.</li>
+    <li>wichtigste Einnahmen: Steuern und Abgaben</li>
+    <li>Ausgaben gliedern sich nach Zuständigkeiten</li>
+    <li>Bund: zuständig für Grundsicherung und Bundeszuschüsse zu den Sozialversicherungen → größte Ausgaben bei Arbeit und Soziales</li>
+    <li>Länder: Bildungswesen, Wissenschaft, Forschung und Kultur große Position → Kultushoheit der Länder</li>
+    <li>Haushaltsdefizit: Einnahmen aus Steuern reichen nicht → Kredite → Staatsverschuldung</li>
+  </ul></div>
+
+  <h3>⊕ &amp; ⊖ von Staatsschulden</h3>
+  <div class="card">
+    <div class="row"><b class="gut">⊕ Nutzen</b><ul>
+      <li>intertemporale Lastenverschiebung in die Zukunft: spätere Generationen werden an Investitionen beteiligt, von denen sie auch profitieren</li>
+      <li>staatliche Investitionen stärken das Produktionspotential und erhöhen das Bruttonationaleinkommen → stützen die Steuerkraft → indirekt staatliche Mehreinnahmen</li>
+    </ul></div>
+    <div class="row"><b class="schlecht">⊖ Risiken</b><ul>
+      <li>begrenzte Kalkulierbarkeit der Folgewirkungen</li>
+      <li>Verdrängungseffekt: staatliche Kreditaufnahme verdrängt private Investoren → Wachstumsverluste</li>
+      <li>Zinslast der Staatsschuld engt den haushaltspolitischen Spielraum ein</li>
+    </ul></div>
+    <div class="row"><b>Vertretbarkeit hängt ab von</b>Höhe der „Altlast“ · Wachstumsrate des BIP · Zinsniveau</div>
+  </div>
+</section>
+
+<!-- 5 / 5.1 EINFACHER KREISLAUF -->
+<section id="einfach" data-titel="5 · 5.1 Einfacher Wirtschaftskreislauf" hidden>
+  <h3>5 Modell</h3>
+  <div class="card">
+    <div class="row"><b>Def.</b>Modelle sollen komplexe, unübersichtliche Sachverhalte vereinfacht darstellen.</div>
+    <div class="row"><b>Dies ermöglicht</b>Schlussfolgerungen für wirtschaftliche Abläufe zu ziehen und ggf. wirtschaftliches Handeln darauf abzustimmen</div>
+  </div>
+
+  <h3>5.1 Ströme zwischen U und H</h3>
+  <div class="card">
+    <div class="fl"><span>H → U</span><span>Güterstrom: Arbeitskraft, Boden, Kapital</span></div>
+    <div class="fl"><span>U → H</span><span>Geldstrom: Faktoreinkommen (F<sup>e</sup>)</span></div>
+    <div class="fl"><span>H → U</span><span>Geldstrom: Konsumausgaben (C<sub>H</sub>)</span></div>
+    <div class="fl"><span>U → H</span><span>Güterstrom: Konsumgüter</span></div>
+  </div>
+
+  <h3>Begriffe</h3>
+  <div class="card">
+    <div class="row"><b>F<sup>e</sup></b>Einkommen aus den Produktionsfaktoren Arbeit, Boden, Kapital (z. B. Löhne, Zinsen, Miete, Gewinne)</div>
+    <div class="row"><b>C<sub>H</sub></b>Kauf von Gütern des privaten Ge- oder Verbrauchs durch Haushalte (= Verwendung von F<sup>e</sup>)</div>
+    <div class="row"><b>Aggregation</b>Zusammenfassung gleichartiger Einzelgrößen (Sektoren, Ströme)</div>
+    <div class="row"><b>Es gilt</b>F<sup>e</sup> = C<sub>H</sub></div>
+    <div class="row"><b>Sektor Haushalte</b>konsumtive Rolle</div>
+    <div class="row"><b>Sektor Unternehmen</b>produktive Rolle</div>
+  </div>
+
+  <h3>Prämissen</h3>
+  <div class="card"><ul>
+    <li>Kreislauf ist geschlossen</li>
+    <li>Haushalte sparen nicht</li>
+  </ul></div>
+
+  <h3>Nur Geldströme</h3>
+  <div class="card"><ul>
+    <li>Wert der Güterströme = Wert des entgegengesetzten Geldstroms</li>
+    <li>mit Geldeinheiten leichter zu rechnen und zu modellieren → Güterströme werden weggelassen</li>
+    <li>Summe der Zuströme eines Sektors = Summe der Abströme</li>
+    <li>Bsp.: privater Konsum 200 → Faktoreinkommen 200</li>
+  </ul></div>
+</section>
+
+<!-- 5.2 ERWEITERTER KREISLAUF -->
+<section id="erweitert" data-titel="5.2 Sparen und Investieren" hidden>
+  <h3>Definitionen</h3>
+  <div class="card">
+    <div class="row"><b>Sparen (S<sub>H</sub>)</b>Sparen ist momentaner Konsumverzicht, d. h. freie Mittel des verfügbaren Einkommens werden zurückgelegt.</div>
+    <div class="row"><b>Investition (I)</b>Investition ist die Anlage von Vermögen in Kapital, um damit neue Geldgewinne oder höhere Geldgewinne aus bestehenden Unternehmungen zu bekommen.</div>
+    <div class="row"><b>Vermögensveränderung (VV)</b>Im Sektor Vermögensveränderung wird der Teil des Einkommens der Haushalte erfasst, der nicht für privaten Konsum ausgegeben und daher gespart wird.</div>
+  </div>
+
+  <h3>Erweiterter Kreislauf</h3>
+  <div class="card">
+    <div class="fl"><span>U → H</span><span>Faktoreinkommen (F<sup>e</sup>)</span></div>
+    <div class="fl"><span>H → U</span><span>Konsumausgaben (C<sub>H</sub>)</span></div>
+    <div class="fl"><span>H → VV</span><span>Sparen der Haushalte (S<sub>H</sub>)</span></div>
+    <div class="fl"><span>VV → U</span><span>Nettoinvestitionen (I<sup>n</sup>)</span></div>
+    <div class="fl"><span>U → U</span><span>Ersatzinvestitionen (I<sup>e</sup>)</span></div>
+  </div>
+  <div class="card"><div class="row"><b>Es gilt</b>S<sub>H</sub> = I<sup>n</sup> · Investition = Ersparnis</div></div>
+
+  <h3>Investitionsarten</h3>
+  <div class="card">
+    <div class="row"><b>Erweiterungsinvestition / Nettoinvestition (I<sup>n</sup>)</b>dient der Ausweitung der Produktionskapazitäten → Unternehmen kann zukünftig mehr produzieren und höhere Umsätze erzielen</div>
+    <div class="row"><b>Ersatzinvestition (I<sup>e</sup>)</b>dient dem Austausch alter Produktionsanlagen; nötig, damit die Produktionskapazität erhalten werden kann</div>
+  </div>
+
+  <h3>Sparmotive</h3>
+  <div class="card">
+    <div class="row"><b>Vorsichtssparen</b>finanzielles Polster für unvorhersehbare Ereignisse, z. B. Krankheit, Arbeitslosigkeit</div>
+    <div class="row"><b>Vorsorgesparen</b>für das Alter, um trotz möglicherweise niedriger Renten den Konsumstandard zu halten; betrifft jeden zweiten Deutschen</div>
+    <div class="row"><b>Zwecksparen</b>Geld zurücklegen für eine größere Anschaffung in der Zukunft</div>
+    <div class="row"><b>Vermögenssparen</b>Aufbau von Vermögen</div>
+    <div class="row"><b>Wirkung</b>Teil des Einkommens steht nicht für aktuellen Konsum zur Verfügung → steigende Sparneigung = sinkender Konsum in der Volkswirtschaft</div>
+  </div>
+
+  <h3>Aufgabe</h3>
+  <div class="card">
+    <div class="row"><b>F<sup>e</sup> = 100, Sparquote 20 %</b>privater Konsum C<sub>H</sub> = 80 · Nettoinvestitionen I<sup>n</sup> = 20</div>
+  </div>
+
+  <h3>Daten (M1)</h3>
+  <div class="card">
+    <div class="row"><b>Geldanlagen 2022</b>Sparbuch 45 % · Tages-/Festgeld 38 % · Altersvorsorge-Produkte 33 % · Aktien/Fonds/Wertpapiere 33 % · Sonstige 7 % · keine/k. A. 17 %</div>
+    <div class="row"><b>Investitionen (real)</b>2009: −9,5 % · 2010: +5,3 % · 2011: +7,4 % · 2020: −2,2 % · Prognose 2021: +2,3 %</div>
+    <div class="row"><b>Erwerbstätige</b>2000: +851 Tsd. · 2020: −370 Tsd. · Prognose 2021: +20 Tsd.</div>
+  </div>
+</section>
+
+<!-- 5.3 STAAT -->
+<section id="staat" data-titel="5.3 Sektor Staat" hidden>
+  <h3>Kreislauf geschlossene Volkswirtschaft</h3>
+  <div class="card">
+    <div class="fl"><span>U → H</span><span>Faktoreinkommen (F<sup>e</sup>)</span></div>
+    <div class="fl"><span>H → U</span><span>Konsumausgaben (C<sub>H</sub>)</span></div>
+    <div class="fl"><span>St → U</span><span>Konsum des Staates (C<sub>St</sub>)</span></div>
+    <div class="fl"><span>St → U</span><span>Zuschüsse an Unternehmen (Z<sub>U</sub>)</span></div>
+    <div class="fl"><span>U → St</span><span>indirekte Steuern (T<sup>ind</sup>)</span></div>
+    <div class="fl"><span>H → St</span><span>direkte Steuern (T<sup>dir</sup>)</span></div>
+    <div class="fl"><span>St → H</span><span>Zuschüsse an Haushalte (Z<sub>H</sub>)</span></div>
+    <div class="fl"><span>St → VV</span><span>Sparen des Staates (S<sub>St</sub>)</span></div>
+    <div class="fl"><span>VV → St</span><span>Kredite des Staates (Kr<sub>St</sub>)</span></div>
+    <div class="fl"><span>H → VV</span><span>Sparen der Haushalte (S<sub>H</sub>)</span></div>
+    <div class="fl"><span>VV → U</span><span>Nettoinvestitionen (I<sup>n</sup>)</span></div>
+    <div class="fl"><span>U → U</span><span>Ersatzinvestitionen (I<sup>e</sup>)</span></div>
+  </div>
+
+  <h3>Begriffe</h3>
+  <div class="card">
+    <div class="row"><b>C<sub>St</sub></b>Konsum des Staates: Ausgaben des Staates für konkrete Gegenleistungen, z. B. Bau von Straßen</div>
+    <div class="row"><b>Z<sub>U</sub></b>Zahlungen des Staates an Unternehmen ohne konkrete Gegenleistung, z. B. Subventionen</div>
+    <div class="row"><b>Z<sub>H</sub></b>Zahlungen an Haushalte ohne konkrete Gegenleistung, z. B. Arbeitslosengeld II, Kindergeld</div>
+    <div class="row"><b>T<sup>ind</sup></b>indirekte Steuern, z. B. Umsatzsteuer</div>
+    <div class="row"><b>T<sup>dir</sup></b>direkte Steuern, z. B. Einkommensteuer</div>
+    <div class="row"><b>Kr<sub>St</sub></b>Kredite des Staates</div>
+    <div class="row"><b>S<sub>St</sub></b>Sparen des Staates</div>
+  </div>
+
+  <h3>Umverteilung durch den Staat</h3>
+  <div class="card"><ul>
+    <li>Staat ist mit allen anderen Sektoren verbunden; besondere Rolle in der Sozialen Marktwirtschaft: Umverteilung über Steuern und Zuschüsse</li>
+    <li>hohes Faktoreinkommen → hohe Einkommensteuer; niedriges Faktoreinkommen → geringe Steuerlast</li>
+    <li>Haushalte mit niedrigem Einkommen erhalten zur Sicherung des Existenzminimums staatliche Zuschüsse (z. B. Grundsicherung, Wohngeld, Arbeitslosengeld II)</li>
+    <li>Zuschüsse steuerfinanziert → Steuern der Haushalte mit hohem Faktoreinkommen finanzieren Zuschüsse für Haushalte mit geringem Faktoreinkommen</li>
+    <li>indirekte Steuern werden von den Haushalten getragen: wer viel konsumiert, zahlt mehr indirekte Steuern → Umverteilung zugunsten geringerer Einkommen</li>
+  </ul></div>
+
+  <h3>Umsatzsteuer</h3>
+  <div class="card"><ul>
+    <li>allgemeine Verbrauchssteuer: belastet den gesamten privaten und öffentlichen Verbrauch (vom Endverbraucher erworbene Güter und Dienstleistungen)</li>
+    <li>Verbraucherabgabe: wirtschaftlich vom Konsumenten getragen</li>
+    <li>Erhebung beim Verbraucher technisch nicht möglich → Schuldner ist der Unternehmer, der den Umsatz ausführt</li>
+    <li>Unternehmer wälzt die Steuer als Bestandteil der Preise auf die Käufer ab</li>
+  </ul></div>
+
+  <h3>Crowding-Out-Effekt</h3>
+  <div class="card"><ul>
+    <li>Staat nimmt Kredite auf, um Ausgaben (v. a. staatlichen Konsum) zu finanzieren → Verdrängung privater Investitionen</li>
+    <li>hohe Kreditnachfrage des Staates → höhere Preise für Kredite → steigende Zinssätze</li>
+    <li>private Investitionen gehen in dem Umfang zurück, in dem der Staat Kredite aufnimmt</li>
+  </ul></div>
+  <div class="card"><div class="row"><b>Im Kreislaufmodell</b>Die Kreditnachfrage steigt durch den Staat, deshalb steigen die Zinsen. Für Unternehmen werden Investitionen teurer und deshalb weniger rentabel. Die Investitionen sinken, ebenso kreditfinanzierter Konsum. → Die staatliche Nachfrage verdrängt private Nachfrage, sodass der Gesamteffekt der Staatsausgaben geringer ausfällt.</div></div>
+</section>
+
+<!-- 5.4 BIP -->
+<section id="bip" data-titel="5.4 Bruttoinlandsprodukt" hidden>
+  <h3>Definition</h3>
+  <div class="card">
+    <div class="t">BIP ist der Marktwert aller für den Endverbrauch bestimmten Waren &amp; Dienstleistungen, die in einem Land in einem bestimmten Zeitabschnitt hergestellt werden. Die Veränderung des BIP dient als wichtigste Größe, um das Wirtschaftswachstum zu messen.</div>
+    <div class="t">Maß für die wirtschaftliche Leistung einer Volkswirtschaft in einem bestimmten Zeitraum: Wert der im Inland hergestellten Waren und Dienstleistungen (Wertschöpfung), soweit diese nicht als Vorleistungen für die Produktion anderer Waren und Dienstleistungen verwendet werden.</div>
+  </div>
+
+  <h3>Nominal und real</h3>
+  <div class="card">
+    <div class="row"><b>nominales BIP</b>berechnet auf Basis der aktuellen Preise → nur ungenaue Basis zur Beurteilung des Wirtschaftswachstums, denn das nominale BIP legt selbst dann zu, wenn lediglich die Preise steigen</div>
+    <div class="row"><b>reales BIP</b>bereinigt um Preisveränderungen → reines Wachstum → aussagekräftig. Wert der in einem Jahr produzierten Güter und Dienstleistungen zu Preisen eines bestimmten Referenzjahres.</div>
+    <div class="row"><b>Steigen die Gesamtausgaben</b>1. höherer Output an Waren und Dienstleistungen oder 2. Güter werden zu höheren Preisen verkauft</div>
+  </div>
+
+  <h3>Entstehungsrechnung</h3>
+  <div class="card"><div class="rechnung">
+    <div><span>Produktionswert</span><span>6.046,183</span></div>
+    <div><span>− Vorleistungen</span><span>3.024,897</span></div>
+    <div><span>= Bruttowertschöpfung</span><span>3.021,286</span></div>
+    <div><span>+ Gütersteuern</span><span>323,560</span></div>
+    <div><span>− Gütersubventionen</span><span>8,666</span></div>
+    <div class="sum"><span>= BIP</span><span>3.336,18</span></div>
+  </div>
+  <div class="row"><span class="z">Gütersteuern z. B. Tabak-, Mineralöl-, Mehrwertsteuer</span></div></div>
+
+  <h3>Verwendungsrechnung</h3>
+  <div class="card"><div class="rechnung">
+    <div><span>Private Konsumausgaben</span><span>1.711,6</span></div>
+    <div><span>+ Konsumausgaben des Staates</span><span>754,4</span></div>
+    <div><span>+ Bruttoinvestitionen (inkl. Vorratsveränderungen)</span><span>676,6</span></div>
+    <div><span>+ Exporte</span><span>1.460,1</span></div>
+    <div><span>− Importe</span><span>1.266,7</span></div>
+    <div class="sum"><span>= BIP</span><span>3.335,9</span></div>
+  </div>
+  <div class="row"><b>Außenbeitrag</b>Exportüberschuss = Exporte − Importe</div></div>
+
+  <h3>Fantasialand</h3>
+  <div class="card">
+    <div class="row"><b>Private Konsumausgaben</b>Lebensmittelkäufe 30.000 + Energiekosten der privaten Haushalte 20.000 = 50.000</div>
+    <div class="row"><b>Konsumausgaben des Staates</b>Ausgaben für Staatsverwaltung 20.000 + Straßenbau 3.000 = 23.000</div>
+    <div class="row"><b>Bruttoinvestitionen</b>Sanierung/Neubau Schulen 4.000 + Maschinen Automobilproduktion 500 + Müllfahrzeuge 100 + Schulbücher 50 = 4.650</div>
+    <div class="row"><b>Exporte</b>EU 80.000 + China 50.000 = 130.000</div>
+    <div class="row"><b>Importe</b>USA 25.000 + Frankreich 50.000 = 75.000</div>
+    <div class="rechnung"><div class="sum"><span>BIP</span><span>132.650</span></div></div>
+  </div>
+
+  <h3>BIP als Wohlstandsindikator?</h3>
+  <div class="card">
+    <div class="row"><b>Emilie S., Unfallärztin</b><span class="gut">↑</span> Arbeit als Unfallärztin<br><span class="schlecht">↓/–</span> Arbeitsstelle reduziert (20 %), Ehrenamt<br>Problem: Reduktion Erwerbstätigkeit</div>
+    <div class="row"><b>Dieter P., Abschleppdienst</b><span class="gut">↑</span> Unfälle<br><span class="schlecht">↓/–</span> Arbeitsunfähigkeit verunglückter Personen<br>Problem: Unfälle schlecht</div>
+    <div class="row"><b>Jannis G., Grafiker</b><span class="schlecht">↓/–</span> 5 Jahre keine Arbeit, Frau Arbeit um 40 % reduziert<br>Problem: keine Arbeit</div>
+    <div class="row"><b>Gerhard F., Autohausbesitzer</b><span class="gut">↑</span> Spritverbrauch + Autos<br>Problem: umweltbelastend</div>
+    <div class="row"><b>Marlene G., Bürokauffrau (Militärfahrzeuge)</b><span class="gut">↑</span> Herstellung Militärfahrzeuge<br>Problem: Kriegswaffen</div>
+  </div>
+</section>
+
+  <div class="weiter"><button id="vor">‹ vorheriges</button><button id="nach">nächstes ›</button></div>
+</div>
+</main>
+
+<script>
+const start = document.getElementById("start");
+const thema = document.getElementById("thema");
+const titel = document.getElementById("titel");
+const sektionen = [...document.querySelectorAll("section")];
+const ids = sektionen.map(s => s.id);
+const vor = document.getElementById("vor");
+const nach = document.getElementById("nach");
+
+function zeige() {
+  const id = location.hash.slice(1);
+  const s = document.getElementById(id);
+  if (!s || s.tagName !== "SECTION") {
+    start.hidden = false; thema.hidden = true;
+    return;
+  }
+  start.hidden = true; thema.hidden = false;
+  sektionen.forEach(x => x.hidden = x !== s);
+  titel.textContent = s.dataset.titel;
+  const i = ids.indexOf(id);
+  vor.disabled = i === 0; nach.disabled = i === ids.length - 1;
+  vor.onclick = () => { location.hash = ids[i - 1]; };
+  nach.onclick = () => { location.hash = ids[i + 1]; };
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+}
+document.getElementById("zurueck").addEventListener("click", () => {
+  history.replaceState(null, "", location.pathname); zeige();
+});
+window.addEventListener("hashchange", zeige);
+window.addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0), 0));
+zeige();
+</script>
+</body>
+</html>
