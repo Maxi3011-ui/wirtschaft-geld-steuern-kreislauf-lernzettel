@@ -73,6 +73,14 @@
   figure.bild img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
   figure.bild figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
 
+  /* Legende unter dem Kreislaufbild */
+  .legende { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 0 0 8px; }
+  .legende div { display: contents; }
+  .legende b { color: var(--accent); white-space: nowrap; padding: 5px 0; font-variant-numeric: tabular-nums; }
+  .legende span { padding: 5px 0; box-shadow: inset 0 -1px 0 var(--faint); }
+  .legende b { box-shadow: inset 0 -1px 0 var(--faint); }
+  .legende i { display: block; font-style: normal; color: var(--muted); font-size: 0.85em; }
+
   /* Kapitel */
   .kapitel { margin: 96px 0 0; }
   .kapitel small { display: block; font-family: var(--serif); color: var(--accent); font-size: 3rem; line-height: 1; font-weight: 600; }
@@ -163,6 +171,8 @@
     .strom div { grid-template-columns: 1fr; gap: 0; padding: 3px 0; }
     .strom span:first-child { font-size: 0.78rem; }
     .z { font-size: 0.78rem; }
+    .legende { gap: 0 8px; }
+    .legende b, .legende span { padding: 3px 0; font-size: 0.88rem; }
   }
 </style>
 </head>
@@ -282,16 +292,6 @@
     <li>Durch Kredite stellen sie Haushalten und Unternehmen Mittel für Investitionen, Existenzgründungen und vorgezogenen Konsum bereit.</li>
     <li>Erst ein funktionierendes Kreditwesen ermöglicht die Investitionen, die für das Wirtschaftswachstum elementar sind.</li>
   </ul>
-
-  <h4><span class="ab">1.2 ›</span> Zahlen und Geschichte</h4>
-  <ul>
-    <li>Ende 2020 gab es <b>1.679 Banken und Sparkassen</b> in Deutschland: 53 % genossenschaftlich, 21 % öffentlich-rechtlich, 19 % privat, 7 % sonstige.</li>
-    <li>Das Filialnetz schrumpft: 44.100 Zweigstellen (2005), 24.100 (2020).</li>
-    <li>Ursprung in <b>Mesopotamien</b>, ca. 3.000 v. Chr.: Getreide als Tausch- und Zahlungsmittel, Tempel als erste Kreditinstitute, Währung „Schekel“ (ca. 170 Getreidekörner), Höchstzins für Gerstenkredite 33 ⅓ %.</li>
-    <li>Bankzentren der Antike: Athen, später Alexandria.</li>
-    <li>13. Jahrhundert: Das indisch-arabische Dezimalsystem kommt nach Europa (Zinsrechnen, Buchhaltung).</li>
-    <li>Jakob Fugger „der Reiche“, um 1500 in Augsburg: bedeutendster Bankier Europas.</li>
-  </ul>
 </section>
 
 <section id="kriterien">
@@ -308,12 +308,11 @@
 
   <h4><span class="ab">3 ›</span> Spannungsverhältnis</h4>
   <ul>
-    <li>Je höher die Rendite einer Geldanlage, desto geringer meist ihre Sicherheit.</li>
-    <li>Die Verfügbarkeit einer Anlageform kann zu Lasten ihrer Sicherheit gehen.</li>
-    <li>Geldanlagen mit höherer Rendite haben meist eine längere Laufzeit bzw. einen längeren empfohlenen Anlagezeitraum.</li>
-    <li>Die drei Kriterien stehen in einem stetigen Spannungsverhältnis, das kein gleichzeitiges Maximum zulässt. Je stärker die Tendenz zu einem Kriterium, desto größer der Abstand zu den anderen.</li>
-    <li>Die größte Spannung besteht meist zwischen Sicherheit und Rentabilität.</li>
-    <li>Für das passende Anlageprodukt muss man die Relevanz der drei Kriterien abwägen und die eigenen Lebensumstände berücksichtigen.</li>
+    <li>Die drei Kriterien lassen kein gleichzeitiges Maximum zu. Je stärker die Tendenz zu einem Kriterium, desto größer der Abstand zu den anderen.</li>
+    <li>Größte Spannung meist zwischen <b>Sicherheit und Rentabilität</b>: je höher die Rendite, desto geringer meist die Sicherheit.</li>
+    <li>Höhere Rendite meist bei längerer Laufzeit bzw. längerem Anlagezeitraum.</li>
+    <li>Die Verfügbarkeit kann zu Lasten der Sicherheit gehen.</li>
+    <li>Die Wahl hängt von der Gewichtung der Kriterien und den eigenen Lebensumständen ab.</li>
   </ul>
 
   <h4><span class="ab">3 ›</span> Nachhaltigkeit</h4>
@@ -339,11 +338,8 @@
   <h4><span class="ab">3 ›</span> 3.3 Sicherheit</h4>
   <ul>
     <li>Alle Geldanlagen bergen Verlustrisiken; auch Banken und Staaten können insolvent werden.</li>
-    <li>Höchstmögliche Sicherheit bedeutet: Das Vermögen bleibt auch in Krisensituationen erhalten, die Anlageprodukte sind planbar.</li>
-    <li>Wer hohe Sicherheit will, macht erhebliche Zugeständnisse bei Verfügbarkeit und Rendite. Je höher die Sicherheit, desto geringer in der Regel die Rendite.</li>
-    <li><b>Aktien:</b> hohe Renditen möglich, aber Kursschwankungen, die kein Sicherungssystem auffängt.</li>
-    <li><b>Tages- und Festgeld:</b> geringere Renditen, aber sehr sicher.</li>
-    <li><b>Sparbücher und Sparbriefe:</b> durch die Einlagensicherung geschützt und damit sichere Anlagen.</li>
+    <li>Höchstmögliche Sicherheit: Das Vermögen bleibt auch in Krisen erhalten, die Anlageprodukte sind planbar.</li>
+    <li>Wer hohe Sicherheit will, macht Zugeständnisse bei Verfügbarkeit und Rendite.</li>
   </ul>
 </section>
 
@@ -398,10 +394,10 @@
 
   <h4><span class="ab">3 ›</span> Sparbuch, Tagesgeld, Festgeld</h4>
   <ul>
-    <li><b>Sparbuch:</b> Geldanlage auf einem Sparkonto, dokumentiert durch eine Sparurkunde; in der Regel kostenfrei. Pro Monat sind bis zu 2.000 € abhebbar, darüber gilt eine Kündigungsfrist von 3 Monaten.</li>
-    <li><b>Tagesgeld:</b> flexibel und ohne Laufzeitbindung, jederzeit abhebbar wie beim Girokonto; höhere Zinsen als beim Sparbuch. Das Girokonto bringt keine oder sehr niedrige Zinsen.</li>
-    <li><b>Festgeld:</b> Zinsen für eine bestimmte Laufzeit; höhere Zinsen als Sparbuch und Tagesgeld; während der Laufzeit nicht abhebbar.</li>
-    <li><b>Einlagensicherung:</b> Die EU schützt alle drei Anlageformen bis 100.000 € pro Kunde und Bank.</li>
+    <li><b>Sparbuch:</b> Sparkonto mit Sparurkunde, in der Regel kostenfrei; bis 2.000 € pro Monat abhebbar.</li>
+    <li><b>Tagesgeld:</b> ohne Laufzeitbindung, jederzeit abhebbar; mehr Zinsen als Sparbuch (Girokonto: keine oder sehr niedrige Zinsen).</li>
+    <li><b>Festgeld:</b> feste Laufzeit, während der Laufzeit nicht abhebbar; mehr Zinsen als Sparbuch und Tagesgeld.</li>
+    <li><b>Einlagensicherung:</b> Die EU schützt alle drei bis 100.000 € pro Kunde und Bank.</li>
   </ul>
 
   <h4><span class="ab">3 ›</span> Aktie</h4>
@@ -410,9 +406,7 @@
     <li>Ausgegeben nur von Aktiengesellschaften, deren Kapital in Aktien zerlegt ist.</li>
     <li>Mit dem Kauf erwirbt man einen Anteil am Grundkapital und wird Miteigentümer. Rechte: Mitsprache und finanzielle Beteiligung am Firmenerfolg.</li>
     <li>Vermögensrechte: Anspruch auf einen Anteil am Gewinn (<b>Dividende</b>) und auf den Restwert bei Auflösung.</li>
-    <li>An der Börse gehandelt und damit relativ liquide.</li>
     <li>Der <b>Aktienkurs</b> ist der Preis beim Kauf oder Verkauf; er wird durch Angebot und Nachfrage bestimmt und schwankt.</li>
-    <li><b>Tipps:</b> mit kleinen Summen starten, nur Geld verwenden, das nicht benötigt wird, große Streuung zur Risikominderung.</li>
   </ul>
 
   <h4><span class="ab">3 ›</span> Immobilie</h4>
@@ -497,18 +491,15 @@
   <div class="paare">
     <div><b>Äquivalenzprinzip</b>Wer mehr Nutzen aus staatlichen Leistungen zieht, zahlt mehr (Mehrwertsteuer).
       <ul>
-        <li>Die Bürger zahlen Steuern entsprechend den Vorteilen, die sie aus beanspruchten staatlichen Leistungen empfangen.</li>
-        <li>Das Prinzip versucht, öffentliche Güter mit privaten Gütern gleichzustellen.</li>
-        <li>Wer öfter ins Kino geht, zahlt insgesamt mehr für Kinokarten. Ebenso soll mehr zahlen, wer einen großen Vorteil aus einem öffentlichen Gut empfängt.</li>
+        <li>Steuern entsprechend den Vorteilen aus beanspruchten staatlichen Leistungen.</li>
+        <li>Versucht, öffentliche Güter mit privaten Gütern gleichzustellen (wer öfter ins Kino geht, zahlt mehr).</li>
         <li>In der Praxis schwer umsetzbar.</li>
       </ul></div>
     <div><b>Leistungsfähigkeitsprinzip</b>Wer mehr leisten kann, trägt mehr zum Steueraufkommen bei (Einkommensteuer).
       <ul>
-        <li>Jeder Bürger wird entsprechend seiner steuerlichen Leistungsfähigkeit an der Aufbringung des Steueraufkommens beteiligt.</li>
         <li>Rechtfertigung: Alle Bürger sollen ein „gleiches Opfer“ tragen.</li>
-        <li>Das Opfer hängt nicht nur von der Höhe der Steuerzahlung ab, sondern auch vom Einkommen und von anderen Umständen.</li>
-        <li>1.000 € Steuer einer armen Person können ein größeres Opfer sein als 10.000 € einer reichen Person.</li>
-        <li>Je höher das Einkommen, desto höher die Steuerbelastung; auch die persönliche Situation wird berücksichtigt.</li>
+        <li>Das Opfer hängt auch vom Einkommen ab: 1.000 € Steuer einer armen Person können ein größeres Opfer sein als 10.000 € einer reichen.</li>
+        <li>Je höher das Einkommen, desto höher die Steuerbelastung; die persönliche Situation wird berücksichtigt.</li>
       </ul></div>
   </div>
 
@@ -521,23 +512,12 @@
   <p>Mineralölsteuer für Straßenbau und Instandhaltung der Straßen → <b>Äquivalenzprinzip</b>.</p>
 
   <h4><span class="ab">4.1 ›</span> Steuerspirale 2025</h4>
-  <p>Steuereinnahmen von Bund, Ländern und Gemeinden: <b>989.827 Mio. €</b>, davon (in Mio. €):</p>
+  <p>Steuereinnahmen von Bund, Ländern und Gemeinden: <b>989.827 Mio. €</b>, die größten (in Mio. €):</p>
   <div class="zahlen">
     <div><span>Umsatz-/Mehrwertsteuer</span><span>310.206</span></div>
     <div><span>Lohnsteuer</span><span>262.688</span></div>
     <div><span>veranlagte Einkommensteuer</span><span>78.362</span></div>
     <div><span>Gewerbesteuer</span><span>76.444</span></div>
-    <div><span>Körperschaftsteuer</span><span>39.164</span></div>
-    <div><span>Energiesteuer</span><span>37.563</span></div>
-    <div><span>nicht veranlagte Steuern vom Ertrag</span><span>31.118</span></div>
-    <div><span>Abgeltungsteuer</span><span>24.801</span></div>
-    <div><span>Versicherungsteuer</span><span>19.611</span></div>
-    <div><span>Tabaksteuer</span><span>17.632</span></div>
-    <div><span>Grundsteuern</span><span>16.091</span></div>
-    <div><span>Grunderwerbsteuer</span><span>15.412</span></div>
-    <div><span>Erbschaftsteuer</span><span>15.097</span></div>
-    <div><span>Solidaritätszuschlag</span><span>12.878</span></div>
-    <div><span>Kfz-Steuer</span><span>9.598</span></div>
   </div>
 </section>
 
@@ -550,7 +530,6 @@
   </div>
   <ul>
     <li><b>Lohnsteuer:</b> Vorauszahlung auf die Einkommensteuer. Der Arbeitgeber behält sie bei der Gehaltszahlung ein und überweist sie an das Finanzamt.</li>
-    <li><b>Freibetrag:</b> keine Steuern bis 12.348 €.</li>
     <li><b>Grenzsteuersatz:</b> Steuersatz, der jeweils für den nächsten zu versteuernden Euro erhoben wird.</li>
     <li><b>Durchschnittssteuersatz:</b> gibt an, welcher Steuersatz auf das gesamte Einkommen bezahlt werden muss.</li>
   </ul>
@@ -585,17 +564,9 @@
   </ul>
 
   <h4><span class="ab">4.2 ›</span> Wer zahlt wie viel Steuern? (2026)</h4>
-  <p>Je 10 % der Steuerpflichtigen, ihre jährlichen Einkünfte und ihr Anteil am Lohn-/Einkommensteueraufkommen:</p>
   <div class="zahlen">
-    <div><span>oberste 10 %: ab 111.491 €</span><span>56,9 %</span></div>
-    <div><span>78.358 – 111.490 €</span><span>15,4 %</span></div>
-    <div><span>60.846 – 78.357 €</span><span>9,7 %</span></div>
-    <div><span>49.249 – 60.845 €</span><span>6,8 %</span></div>
-    <div><span>40.568 – 49.248 €</span><span>4,7 %</span></div>
-    <div><span>32.996 – 40.567 €</span><span>3,1 %</span></div>
-    <div><span>25.542 – 32.995 €</span><span>2,0 %</span></div>
-    <div><span>18.453 – 25.541 €</span><span>1,0 %</span></div>
-    <div><span>unterste 20 %: unter 18.453 €</span><span>0,4 %</span></div>
+    <div><span>oberste 10 % (ab 111.491 €)</span><span>56,9 % des Aufkommens</span></div>
+    <div><span>unterste 20 % (unter 18.453 €)</span><span>0,4 % des Aufkommens</span></div>
   </div>
 
   <h4><span class="ab">4.2 ›</span> Kalte Progression</h4>
@@ -629,13 +600,12 @@
     <li><b>Krisen und Konjunktur:</b> Bei Konjunkturschwäche, Naturkatastrophen und Notlagen sind zusätzliche Kredite möglich.</li>
   </ul>
 
-  <h4><span class="ab">4.3 ›</span> Haushalte von Bund und Ländern</h4>
+  <h4><span class="ab">4.3 ›</span> Bund und Länder</h4>
   <ul>
-    <li>Bund, Länder und Gemeinden verabschieden jedes Jahr einen Haushalt, in dem Einnahmen und Ausgaben gegenübergestellt werden.</li>
-    <li>Die wichtigsten Einnahmen sind Steuern und Abgaben; die Ausgaben gliedern sich nach Zuständigkeiten.</li>
-    <li><b>Bund:</b> zuständig für Grundsicherung und Bundeszuschüsse zu den Sozialversicherungen, daher die größten Ausgaben im Bereich Arbeit und Soziales.</li>
-    <li><b>Länder:</b> Bildungswesen, Wissenschaft, Forschung und Kultur sind eine große Position (Kultushoheit der Länder).</li>
-    <li><b>Haushaltsdefizit:</b> Reichen die Steuereinnahmen nicht aus, müssen Kredite aufgenommen werden. Das führt zur Staatsverschuldung.</li>
+    <li>Wichtigste Einnahmen: Steuern und Abgaben.</li>
+    <li><b>Bund:</b> Grundsicherung und Zuschüsse zu den Sozialversicherungen → größte Ausgaben bei Arbeit und Soziales.</li>
+    <li><b>Länder:</b> Bildung, Wissenschaft, Forschung und Kultur (Kultushoheit der Länder).</li>
+    <li><b>Haushaltsdefizit:</b> Reichen die Steuereinnahmen nicht, werden Kredite aufgenommen → Staatsverschuldung.</li>
   </ul>
 
   <h4><span class="ab">4.3 ›</span> Vor- und Nachteile von Staatsschulden</h4>
@@ -648,7 +618,7 @@
     <div><b class="schlecht">⊖ Risiken</b>
       <ul>
         <li>Die Folgewirkungen sind nur begrenzt kalkulierbar.</li>
-        <li>Verdrängungseffekt: Staatliche Kreditaufnahme verdrängt private Investoren und führt zu Wachstumsverlusten.</li>
+        <li>Verdrängungseffekt (Crowding-Out, siehe 5.3) → Wachstumsverluste.</li>
         <li>Die Zinslast der Staatsschuld engt den haushaltspolitischen Spielraum ein.</li>
       </ul></div>
     <div><b>Vertretbarkeit hängt ab von</b>der Höhe der „Altlast“, der Wachstumsrate des BIP und dem Zinsniveau.</div>
@@ -714,10 +684,8 @@
     <p>Im Sektor <b>Vermögensveränderung (VV)</b> wird der Teil des Einkommens der Haushalte erfasst, der nicht für privaten Konsum ausgegeben und daher gespart wird.</p>
   </div>
 
-  <h4><span class="ab">5.2 ›</span> Geldströme</h4>
+  <h4><span class="ab">5.2 ›</span> Neue Geldströme (dazu F<sup>e</sup> und C<sub>H</sub> aus 5.1)</h4>
   <div class="strom">
-    <div><span>U → H</span><span>Faktoreinkommen (F<sup>e</sup>)</span></div>
-    <div><span>H → U</span><span>Konsumausgaben (C<sub>H</sub>)</span></div>
     <div><span>H → VV</span><span>Sparen der Haushalte (S<sub>H</sub>)</span></div>
     <div><span>VV → U</span><span>Nettoinvestitionen (I<sup>n</sup>)</span></div>
     <div><span>U → U</span><span>Ersatzinvestitionen (I<sup>e</sup>)</span></div>
@@ -744,59 +712,45 @@
     <li>Faktoreinkommen 100, Sparquote 20 % → privater Konsum <b>C<sub>H</sub> = 80</b>, Nettoinvestitionen <b>I<sup>n</sup> = 20</b></li>
   </ul>
 
-  <h4><span class="ab">5.2 ›</span> Daten</h4>
-  <ul>
-    <li><b>Geldanlagen 2022:</b> Sparbuch 45 %, Tages- oder Festgeld 38 %, Altersvorsorge-Produkte 33 %, Aktien/Fonds/Wertpapiere 33 %, Sonstige 7 %, keine Angabe 17 %.</li>
-    <li><b>Investitionen</b> (reale Veränderung): 2009 −9,5 %, 2010 +5,3 %, 2011 +7,4 %, 2020 −2,2 %, Prognose 2021 +2,3 %.</li>
-    <li><b>Erwerbstätige</b> (Veränderung): 2000 +851 Tsd., 2020 −370 Tsd., Prognose 2021 +20 Tsd.</li>
-  </ul>
 </section>
 
 <section id="staat">
   <h3><span class="nr">5.3</span>Der Sektor Staat im Wirtschaftskreislauf</h3>
   <figure class="bild"><a href="bilder/kreislauf-5-3.jpg"><img src="bilder/kreislauf-5-3.jpg" alt="Wirtschaftskreislauf einer geschlossenen Volkswirtschaft mit Staat" loading="lazy"></a><figcaption>Tippen = groß</figcaption></figure>
 
-  <h4><span class="ab">5.3 ›</span> Kreislauf einer geschlossenen Volkswirtschaft</h4>
-  <div class="strom">
-    <div><span>U → H</span><span>Faktoreinkommen (F<sup>e</sup>)</span></div>
-    <div><span>H → U</span><span>Konsumausgaben (C<sub>H</sub>)</span></div>
-    <div><span>St → U</span><span>Konsum des Staates (C<sub>St</sub>)</span></div>
-    <div><span>St → U</span><span>Zuschüsse an Unternehmen (Z<sub>U</sub>)</span></div>
-    <div><span>U → St</span><span>Indirekte Steuern (T<sup>ind</sup>)</span></div>
-    <div><span>H → St</span><span>Direkte Steuern (T<sup>dir</sup>)</span></div>
-    <div><span>St → H</span><span>Zuschüsse an Haushalte (Z<sub>H</sub>)</span></div>
-    <div><span>St → VV</span><span>Sparen des Staates (S<sub>St</sub>)</span></div>
-    <div><span>VV → St</span><span>Kredite des Staates (Kr<sub>St</sub>)</span></div>
-    <div><span>H → VV</span><span>Sparen der Haushalte (S<sub>H</sub>)</span></div>
-    <div><span>VV → U</span><span>Nettoinvestitionen (I<sup>n</sup>)</span></div>
-    <div><span>U → U</span><span>Ersatzinvestitionen (I<sup>e</sup>)</span></div>
+  <h4><span class="ab">5.3 ›</span> Abkürzungen im Bild</h4>
+  <div class="legende">
+    <div><b>U</b><span>Unternehmen</span></div>
+    <div><b>H</b><span>Haushalte</span></div>
+    <div><b>St</b><span>Staat</span></div>
+    <div><b>VV</b><span>Vermögensveränderung</span></div>
+    <div><b>F<sup>e</sup></b><span>Faktoreinkommen <i>U → H</i></span></div>
+    <div><b>C<sub>H</sub></b><span>Konsum der Haushalte <i>H → U</i></span></div>
+    <div><b>C<sub>St</sub></b><span>Konsum des Staates, z. B. Straßenbau <i>St → U</i></span></div>
+    <div><b>Z<sub>U</sub></b><span>Zuschüsse an Unternehmen, z. B. Subventionen <i>St → U</i></span></div>
+    <div><b>T<sup>ind</sup></b><span>indirekte Steuern, z. B. Umsatzsteuer <i>U → St</i></span></div>
+    <div><b>T<sup>dir</sup></b><span>direkte Steuern, z. B. Einkommensteuer <i>H → St</i></span></div>
+    <div><b>Z<sub>H</sub></b><span>Zuschüsse an Haushalte, z. B. Kindergeld <i>St → H</i></span></div>
+    <div><b>S<sub>H</sub></b><span>Sparen der Haushalte <i>H → VV</i></span></div>
+    <div><b>S<sub>St</sub></b><span>Sparen des Staates <i>St → VV</i></span></div>
+    <div><b>Kr<sub>St</sub></b><span>Kredite des Staates <i>VV → St</i></span></div>
+    <div><b>I<sup>n</sup></b><span>Nettoinvestitionen <i>VV → U</i></span></div>
+    <div><b>I<sup>e</sup></b><span>Ersatzinvestitionen <i>U → U</i></span></div>
   </div>
-
-  <h4><span class="ab">5.3 ›</span> Begriffe</h4>
-  <ul>
-    <li><b>C<sub>St</sub> – Konsum des Staates:</b> Ausgaben des Staates für konkrete Gegenleistungen, z. B. Bau von Straßen.</li>
-    <li><b>Z<sub>U</sub> – Zuschüsse an Unternehmen:</b> Zahlungen des Staates an Unternehmen ohne konkrete Gegenleistung, z. B. Subventionen.</li>
-    <li><b>Z<sub>H</sub> – Zuschüsse an Haushalte:</b> Zahlungen an Haushalte ohne konkrete Gegenleistung, z. B. Arbeitslosengeld II, Kindergeld.</li>
-    <li><b>T<sup>ind</sup> – indirekte Steuern:</b> z. B. Umsatzsteuer.</li>
-    <li><b>T<sup>dir</sup> – direkte Steuern:</b> z. B. Einkommensteuer.</li>
-    <li><b>Kr<sub>St</sub>:</b> Kredite des Staates. <b>S<sub>St</sub>:</b> Sparen des Staates.</li>
-  </ul>
+  <p class="z">Z = Zahlungen ohne konkrete Gegenleistung · C<sub>St</sub> = Ausgaben für konkrete Gegenleistungen</p>
 
   <h4><span class="ab">5.3 ›</span> Umverteilung durch den Sektor Staat</h4>
   <ul>
-    <li>Der Staat ist mit allen anderen Sektoren verbunden. In der Sozialen Marktwirtschaft hat er eine besondere Rolle, da er über Steuern und Zuschüsse Gelder umverteilen kann.</li>
-    <li>Haushalte mit hohem Faktoreinkommen zahlen eine hohe Einkommensteuer, Haushalte mit niedrigem Faktoreinkommen nur eine geringe.</li>
-    <li>Haushalte mit niedrigem Einkommen erhalten zur Sicherung des Existenzminimums staatliche Zuschüsse (z. B. Grundsicherung, Wohngeld, Arbeitslosengeld II).</li>
-    <li>Da diese Zuschüsse steuerfinanziert sind, findet eine Umverteilung statt: Die Steuern der Haushalte mit hohem Faktoreinkommen finanzieren die Zuschüsse für Haushalte mit geringem Faktoreinkommen.</li>
-    <li>Auch die indirekten Steuern tragen die Haushalte. Wer viel konsumiert, zahlt mehr indirekte Steuern – auch so kann zugunsten geringerer Einkommen umverteilt werden.</li>
+    <li>Der Staat ist mit allen Sektoren verbunden und verteilt in der Sozialen Marktwirtschaft über Steuern und Zuschüsse um.</li>
+    <li>Hohes Faktoreinkommen → hohe Einkommensteuer; niedriges → geringe.</li>
+    <li>Niedrige Einkommen erhalten steuerfinanzierte Zuschüsse zur Sicherung des Existenzminimums (Grundsicherung, Wohngeld, Arbeitslosengeld II).</li>
+    <li>Indirekte Steuern: Wer viel konsumiert, zahlt mehr → ebenfalls Umverteilung zugunsten geringerer Einkommen.</li>
   </ul>
 
   <h4><span class="ab">5.3 ›</span> Die Umsatzsteuer</h4>
   <ul>
-    <li>Allgemeine <b>Verbrauchssteuer</b>: belastet den gesamten privaten und öffentlichen Verbrauch (vom Endverbraucher erworbene Güter und in Anspruch genommene Dienstleistungen).</li>
-    <li>Als Verbraucherabgabe wird sie wirtschaftlich vom Konsumenten getragen.</li>
-    <li>Da die Erhebung beim Verbraucher technisch nicht möglich ist, ist der <b>Unternehmer</b>, der einen Umsatz ausführt, Schuldner der Umsatzsteuer.</li>
-    <li>Er wälzt die Steuer als Bestandteil der Preise auf die Käufer ab.</li>
+    <li>Allgemeine <b>Verbrauchssteuer</b> auf den gesamten privaten und öffentlichen Verbrauch; getragen vom Konsumenten.</li>
+    <li>Schuldner ist der <b>Unternehmer</b>, da die Erhebung beim Verbraucher technisch nicht möglich ist; er wälzt sie über die Preise ab.</li>
   </ul>
 
   <h4><span class="ab">5.3 ›</span> Der Crowding-Out-Effekt</h4>
@@ -805,7 +759,7 @@
     <li>Die hohe Kreditnachfrage des Staates erhöht an den Kapitalmärkten die Preise für Kredite – die Zinssätze steigen.</li>
     <li>Die privaten Investitionen gehen in dem Umfang zurück, in dem der Staat Kredite aufnimmt.</li>
   </ul>
-  <p><b>Im Kreislaufmodell:</b> Die Kreditnachfrage steigt durch den Staat, deshalb steigen die Zinsen. Für Unternehmen werden Investitionen teurer und deshalb weniger rentabel. Die Investitionen sinken, ebenso der kreditfinanzierte Konsum. Die staatliche Nachfrage verdrängt die private Nachfrage, sodass der Gesamteffekt der Staatsausgaben geringer ausfällt.</p>
+  <p><b>Folge:</b> Auch der kreditfinanzierte Konsum sinkt; der Gesamteffekt der Staatsausgaben fällt geringer aus.</p>
 </section>
 
 <section id="bip">
@@ -814,7 +768,7 @@
   <h4><span class="ab">5.4 ›</span> Definition</h4>
   <div class="def">
     <p>Das <b>BIP</b> ist der Marktwert aller für den Endverbrauch bestimmten Waren und Dienstleistungen, die in einem Land in einem bestimmten Zeitabschnitt hergestellt werden. Die Veränderung des BIP dient als wichtigste Größe, um das Wirtschaftswachstum zu messen.</p>
-    <p>Es ist ein Maß für die wirtschaftliche Leistung einer Volkswirtschaft in einem bestimmten Zeitraum und misst den Wert der im Inland hergestellten Waren und Dienstleistungen (Wertschöpfung), soweit diese nicht als Vorleistungen für die Produktion anderer Waren und Dienstleistungen verwendet werden.</p>
+    <p>Gemessen wird die Wertschöpfung im Inland, ohne Vorleistungen für die Produktion anderer Waren und Dienstleistungen.</p>
   </div>
 
   <h4><span class="ab">5.4 ›</span> Nominales und reales BIP</h4>
