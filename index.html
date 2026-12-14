@@ -54,17 +54,24 @@
   header .fach { margin: 0 0 6px; color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: .02em; }
   header h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 2.3rem; line-height: 1.08; color: var(--ink); letter-spacing: -.01em; }
 
-  /* Inhaltsverzeichnis */
-  #inhalt { scroll-margin-top: 56px; padding-top: 28px; }
-  .toc-kap { margin: 26px 0 4px; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 600; }
-  .toc-kap span { color: var(--accent); margin-right: 8px; }
-  .toc a {
-    display: grid; grid-template-columns: 2.8em 1fr; align-items: baseline;
-    min-height: 44px; padding: 10px 0; color: var(--text); text-decoration: none;
+  /* Inhaltsverzeichnis: große Kacheln */
+  #inhalt { scroll-margin-top: 56px; padding-top: 24px; }
+  .toc-kap { margin: 22px 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent); letter-spacing: .03em; text-transform: uppercase; }
+  .kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kacheln a {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    min-height: 64px; padding: 10px 12px; border-radius: 14px; background: #1e1d1b;
+    color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.2;
+    -webkit-hyphens: manual; hyphens: manual;
   }
-  .toc a + a { box-shadow: inset 0 1px 0 var(--faint); }
-  .toc a span:first-child { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 0.9rem; font-weight: 600; }
-  .toc a:active span:last-child { color: var(--ink); }
+  .kacheln a:active { background: #2a2825; }
+  .kacheln a span { color: var(--accent); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+  /* Kreislauf-Bilder */
+  figure.bild { margin: 8px 0 18px; }
+  figure.bild a { display: block; }
+  figure.bild img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
+  figure.bild figcaption { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
 
   /* Kapitel */
   .kapitel { margin: 96px 0 0; }
@@ -72,10 +79,10 @@
   .kapitel h2 { margin: 10px 0 0; font-family: var(--serif); font-weight: 600; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
 
   /* Abschnitte */
-  section { scroll-margin-top: 52px; padding-top: 56px; }
+  section { scroll-margin-top: 52px; margin-top: 48px; padding-top: 28px; border-top: 1px solid #2f2d2a; }
   section > h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.2; color: var(--ink); }
   section > h3 .nr { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 0.85rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-  h4 { margin: 38px 0 10px; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+  h4 { margin: 38px 0 10px; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; color: var(--accent); }
 
   p { margin: 0 0 14px; }
   .z { color: var(--muted); font-size: 0.9rem; }
@@ -127,18 +134,20 @@
     .bar a { min-height: 38px; padding: 0 14px; font-size: 0.88rem; }
     header { padding: 16px 0 4px; }
     header .fach { font-size: 0.8rem; margin-bottom: 4px; }
-    header h1 { font-size: 1.45rem; }
+    header h1 { font-size: 1.2rem; }
     #inhalt { padding-top: 12px; }
-    .toc-kap { margin: 20px 0 4px; font-size: 1.05rem; line-height: 1.25; }
-    .toc a { grid-template-columns: 2.4em 1fr; min-height: 52px; padding: 12px 0; line-height: 1.3; align-items: center; }
-    .toc a span:first-child { font-size: 0.9rem; }
+    .toc-kap { margin: 16px 0 6px; font-size: 0.8rem; }
+    .kacheln { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .kacheln a { min-height: 60px; padding: 8px 9px; font-size: 0.9rem; border-radius: 12px; }
+    .kacheln a span { font-size: 0.75rem; }
+    figure.bild { margin-left: -2px; margin-right: -2px; }
     .kapitel { margin-top: 56px; }
     .kapitel small { font-size: 2.2rem; }
     .kapitel h2 { margin-top: 6px; font-size: 1.3rem; }
-    section { scroll-margin-top: 50px; padding-top: 36px; }
-    section > h3 { font-size: 1.45rem; }
+    section { scroll-margin-top: 50px; margin-top: 32px; padding-top: 18px; }
+    section > h3 { font-size: 1.22rem; line-height: 1.2; }
     section > h3 .nr { font-size: 0.85rem; }
-    h4 { margin: 26px 0 8px; font-size: 1.28rem; }
+    h4 { margin: 22px 0 8px; font-size: 1.08rem; }
     p { margin-bottom: 12px; }
     ul { padding-left: 1em; margin-bottom: 12px; }
     li { margin-bottom: 8px; }
@@ -161,20 +170,26 @@
 </header>
 
 <nav id="inhalt" class="toc">
-  <div class="toc-kap"><span>IV</span>Kapitalmarkt und Geldanlage</div>
-  <a href="#kapitalmarkt"><span>1.1</span><span>Kapitalmarkt</span></a>
-  <a href="#kreditinstitute"><span>1.2</span><span>Was sind Kreditinstitute?</span></a>
-  <a href="#kriterien"><span>3</span><span>Kriterien der Geldanlage</span></a>
-  <a href="#anlageformen"><span>3</span><span>Anlageformen</span></a>
-  <div class="toc-kap"><span>4</span>Steuern in der Sozialen Marktwirtschaft</div>
-  <a href="#steuern"><span>4.1</span><span>Können Steuern gerecht sein?</span></a>
-  <a href="#einkommensteuer"><span>4.2</span><span>Wie viel Einkommensteuer muss man bezahlen?</span></a>
-  <a href="#haushalt"><span>4.3</span><span>Haushalt und Schulden</span></a>
-  <div class="toc-kap"><span>5</span>Wirtschaftskreislauf</div>
-  <a href="#einfach"><span>5.1</span><span>Der einfache Wirtschaftskreislauf</span></a>
-  <a href="#erweitert"><span>5.2</span><span>Sparen und Investieren</span></a>
-  <a href="#staat"><span>5.3</span><span>Der Sektor Staat im Wirtschaftskreislauf</span></a>
-  <a href="#bip"><span>5.4</span><span>Das Bruttoinlandsprodukt</span></a>
+  <div class="toc-kap">IV · Kapitalmarkt</div>
+  <div class="kacheln">
+    <a href="#kapitalmarkt"><span>1.1</span>Kapital&shy;markt</a>
+    <a href="#kreditinstitute"><span>1.2</span>Banken</a>
+    <a href="#kriterien"><span>3</span>Kriterien</a>
+    <a href="#anlageformen"><span>3</span>Anlage&shy;formen</a>
+  </div>
+  <div class="toc-kap">4 · Steuern</div>
+  <div class="kacheln">
+    <a href="#steuern"><span>4.1</span>Gerechte Steuern</a>
+    <a href="#einkommensteuer"><span>4.2</span>Einkommen&shy;steuer</a>
+    <a href="#haushalt"><span>4.3</span>Haushalt &amp; Schulden</a>
+  </div>
+  <div class="toc-kap">5 · Kreislauf</div>
+  <div class="kacheln">
+    <a href="#einfach"><span>5.1</span>Einfacher Kreislauf</a>
+    <a href="#erweitert"><span>5.2</span>Sparen &amp; Investieren</a>
+    <a href="#staat"><span>5.3</span>Staat</a>
+    <a href="#bip"><span>5.4</span>BIP</a>
+  </div>
 </nav>
 
 <div class="kapitel"><small>IV</small><h2>Kapitalmarkt und Geldanlage</h2></div>
@@ -638,6 +653,7 @@
 
 <section id="einfach">
   <h3><span class="nr">5.1</span>Der einfache Wirtschaftskreislauf</h3>
+  <figure class="bild"><a href="bilder/kreislauf-5-1.jpg"><img src="bilder/kreislauf-5-1.jpg" alt="Einfacher Wirtschaftskreislauf: Güter- und Geldströme zwischen Unternehmen und Haushalten" loading="lazy"></a><figcaption>Tippen = groß</figcaption></figure>
 
   <h4>Modelle</h4>
   <div class="def">
@@ -683,6 +699,7 @@
 
 <section id="erweitert">
   <h3><span class="nr">5.2</span>Sparen und Investieren – der erweiterte Wirtschaftskreislauf</h3>
+  <figure class="bild"><a href="bilder/kreislauf-5-2.jpg"><img src="bilder/kreislauf-5-2.jpg" alt="Erweiterter Wirtschaftskreislauf mit Vermögensveränderung" loading="lazy"></a><figcaption>Tippen = groß</figcaption></figure>
 
   <h4>Definitionen</h4>
   <div class="def">
@@ -731,6 +748,7 @@
 
 <section id="staat">
   <h3><span class="nr">5.3</span>Der Sektor Staat im Wirtschaftskreislauf</h3>
+  <figure class="bild"><a href="bilder/kreislauf-5-3.jpg"><img src="bilder/kreislauf-5-3.jpg" alt="Wirtschaftskreislauf einer geschlossenen Volkswirtschaft mit Staat" loading="lazy"></a><figcaption>Tippen = groß</figcaption></figure>
 
   <h4>Kreislauf einer geschlossenen Volkswirtschaft</h4>
   <div class="strom">
